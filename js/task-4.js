@@ -12,7 +12,7 @@ function handleSubmit(event)
     const userPassword = form.elements.password.value.trim();
 
     if (userEmail == "" || userPassword == ""){
-console.log('All form fields must be filled in');
+alert('All form fields must be filled in');
 return;
     }
     
@@ -24,7 +24,6 @@ const loginData = {
 
 console.log(loginData);
 
-form.email.value = "";
-form.password.value = "";
+loginForm.reset();
 }
 ;

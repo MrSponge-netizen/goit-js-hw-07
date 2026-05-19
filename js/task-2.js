@@ -25,10 +25,17 @@ const images = [
   }
 ];
 const list = document.querySelector(".gallery");
-images.forEach(element => {
-  const image  = document.createElement("img");
-  image.url = element.url;
+list.style.display = "flex";
+
+
+
+const markup = images
+  .map((element) => 
+    {
+const image  = document.createElement("img");
+image.src = element.url;
   image.alt = element.alt;
-  image.style.display = "flex";
-  list.append(image);
-});
+return `<li class="list-item">${image.outerHTML}</li>`;
+  })
+  .join("");
+list.innerHTML = markup;
